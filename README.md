@@ -39,7 +39,7 @@ Updating: install a newer APK over the old one. Your notes are kept.
 
 ## Screenshots
 
-Add your screenshots to a `screenshots/` folder in the repository, then show them here:
+
 
 ```md
 HOME SCREEN (screenshots/home_screen.png)
