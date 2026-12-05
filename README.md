@@ -42,9 +42,10 @@ Updating: install a newer APK over the old one. Your notes are kept.
 Add your screenshots to a `screenshots/` folder in the repository, then show them here:
 
 ```md
-![Home screen](screenshots/home.png)
-![Editor](screenshots/editor.png)![Uploading image.png…]()
-
+HOME SCREEN (screenshots/home_screen.png)
+EDITOR SCREEN (screenshots/editor_screen1.png),(screenshots/editor_screen2.png),(screenshots/editor_screen3.png)
+SEARCH/FILTER (screenshots/search_filter.png)
+VOICE TO TEXT (screenshots/voice_to_text.png)
 ```
 
 ---
