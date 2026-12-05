@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
@@ -6,11 +7,16 @@ import { NotesProvider } from './context/NotesContext';
 import HomeScreen from './screens/HomeScreen';
 import EditorScreen from './screens/EditorScreen';
 import { useTheme } from './theme';
+import { setupNotifications } from './utils/notifications';
 
 const Stack = createNativeStackNavigator();
 
 export default function App() {
   const colors = useTheme();
+
+  useEffect(() => {
+    setupNotifications();
+  }, []);
 
   return (
     <SafeAreaProvider>

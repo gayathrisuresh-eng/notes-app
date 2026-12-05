@@ -2,7 +2,7 @@
   "expo": {
     "name": "My Notes",
     "slug": "my-notes",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -10,10 +10,46 @@
       "supportsTablet": true
     },
     "android": {
-  "package": "com.yourname.mynotes"
+      "package": "com.gayathrisuresh.mynotes"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "124b294e-68c4-4f69-9e79-2e035baebd3e"
+      }
+    },
+    "owner": "gayathrisuresh-apps",
+    "plugins": [
+      "@react-native-community/datetimepicker",
+      [
+        "expo-notifications",
+        {
+          "color": "#f5a623"
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Use Face ID to unlock your private notes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow My Notes to attach photos to your notes.",
+          "cameraPermission": "Allow My Notes to take photos for your notes.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow My Notes to use the microphone for voice notes.",
+          "speechRecognitionPermission": "Allow My Notes to turn your speech into text."
+        }
+      ]
+    ]
   }
 }

@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import NoteCard from '../components/NoteCard';
 import { useNotes } from '../context/NotesContext';
 import { useTheme } from '../theme';
+import { authenticate } from '../utils/biometrics';
 
 export default function HomeScreen({ navigation }) {
   const colors = useTheme();
@@ -25,14 +26,19 @@ export default function HomeScreen({ navigation }) {
       ? notes.filter(
           (n) =>
             n.title.toLowerCase().includes(q) ||
-            n.content.toLowerCase().includes(q)
+            (!n.locked && n.content.toLowerCase().includes(q))
         )
       : notes;
-    // pinned first, others keep their order
     return [...filtered].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
   }, [notes, query]);
 
-  const openNote = (note) => navigation.navigate('Editor', { noteId: note.id });
+  const openNote = async (note) => {
+    if (note.locked) {
+      const ok = await authenticate('Unlock your private note');
+      if (!ok) return;
+    }
+    navigation.navigate('Editor', { noteId: note.id });
+  };
   const addNote = () => navigation.navigate('Editor');
 
   return (
